@@ -1,0 +1,31 @@
+version: '3.8'
+
+services:
+  inventory:
+    build:
+      context: .
+      dockerfile: Dockerfile.inventory
+    ports:
+      - "50051:50051"
+    environment:
+      - INVENTORY_PORT=50051
+    networks:
+      - grpc-network
+
+  order:
+    build:
+      context: .
+      dockerfile: Dockerfile.order
+    ports:
+      - "3000:3000"
+    environment:
+      - ORDER_PORT=3000
+      - INVENTORY_SERVER_URL=inventory:50051
+    depends_on:
+      - inventory
+    networks:
+      - grpc-network
+
+networks:
+  grpc-network:
+    driver: bridge

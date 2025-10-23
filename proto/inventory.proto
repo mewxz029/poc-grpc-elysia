@@ -1,0 +1,41 @@
+syntax = "proto3";
+
+package inventory;
+
+service InventoryService {
+  rpc CheckStock(CheckStockRequest) returns (CheckStockResponse);
+  rpc CheckMultipleStock(CheckMultipleStockRequest) returns (CheckMultipleStockResponse);
+}
+
+message CheckStockRequest {
+  string product_id = 1;
+  int32 quantity = 2;
+}
+
+message CheckStockResponse {
+  bool available = 1;
+  int32 available_quantity = 2;
+  string message = 3;
+}
+
+message OrderItem {
+  string product_id = 1;
+  int32 quantity = 2;
+}
+
+message CheckMultipleStockRequest {
+  repeated OrderItem items = 1;
+}
+
+message StockResult {
+  string product_id = 1;
+  bool available = 2;
+  int32 available_quantity = 3;
+  int32 requested_quantity = 4;
+}
+
+message CheckMultipleStockResponse {
+  bool all_available = 1;
+  repeated StockResult results = 2;
+  string message = 3;
+}

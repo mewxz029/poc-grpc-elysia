@@ -1,0 +1,21 @@
+# Dockerfile for Inventory gRPC Service
+FROM oven/bun:1 AS base
+WORKDIR /app
+
+# Install dependencies
+COPY package.json bun.lockb* ./
+RUN bun install --frozen-lockfile
+
+# Copy source code and proto files
+COPY proto/ ./proto/
+COPY src/generated/ ./src/generated/
+COPY src/inventory.ts ./src/
+
+# Expose gRPC port
+EXPOSE 50051
+
+# Set environment variable
+ENV INVENTORY_PORT=50051
+
+# Start the inventory service
+CMD ["bun", "run", "start:inventory"]

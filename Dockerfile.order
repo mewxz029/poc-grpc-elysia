@@ -1,0 +1,22 @@
+# Dockerfile for Order HTTP API Service
+FROM oven/bun:1 AS base
+WORKDIR /app
+
+# Install dependencies
+COPY package.json bun.lockb* ./
+RUN bun install --frozen-lockfile
+
+# Copy source code and proto files
+COPY proto/ ./proto/
+COPY src/generated/ ./src/generated/
+COPY src/order.ts src/order-server.ts ./src/
+
+# Expose HTTP port
+EXPOSE 3000
+
+# Set environment variables
+ENV ORDER_PORT=3000
+ENV INVENTORY_SERVER_URL=inventory:50051
+
+# Start the order service
+CMD ["bun", "run", "start:order"]
